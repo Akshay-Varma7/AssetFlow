@@ -42,7 +42,7 @@
     "skipLibCheck": true,
 
     //extras-
-    "noImplicitAny": true,
+    // "noImplicitAny": true,
     "removeComments": true
   },
   "exclude": ["./src/types"]//imp

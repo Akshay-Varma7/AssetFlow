@@ -37,8 +37,8 @@ model User {
   //admin free from all depts=
   //r1= 1-n
   //dept id default to general->make this record form by default
-  deptId Int
-  department Department @relation(name: "DepartmentMembers",fields: [deptId], references: [id])
+  deptId Int?
+  department Department? @relation(name: "DepartmentMembers",fields: [deptId], references: [id])
 
   //reverse relation cannot be forced to exist for sure-but it is being 
   headOf Department? @relation(name: "DepartmentHead")

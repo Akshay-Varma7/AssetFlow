@@ -9,10 +9,10 @@ import { JwtPayload } from "../types";
 
 export const signup = asyncHandler(async (req,res)=>{
     // TODO: zod validn + hash pswd ->with status codes
-   const {username,password} = req.body;
+   const {username,password,email} = req.body;
    const hashPswd = await b.hash(password,5);
 
-   const result = await User.signupS()
+   const result = await User.signupS(username,hashPswd,email);
 
    res.status(200).json({
      message: "user signed up!",
