@@ -1,4 +1,4 @@
-import { AuthRequest } from "../types/index.ts";
-import { Response, NextFunction } from "express";
-export declare const authMW: (req: AuthRequest, res: Response, next: NextFunction) => Response<any, Record<string, any>> | undefined;
+import type { AuthRequest } from "../types/index.js";
+import type { Response, NextFunction } from "express";
+export declare const authMW: (req: AuthRequest, res: Response, next: NextFunction) => unknown | Promise<unknown>;
 //# sourceMappingURL=authMW.d.ts.map

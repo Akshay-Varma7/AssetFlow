@@ -1,4 +1,6 @@
-import { AuthRequest } from "../types/";
-import { Response, NextFunction } from "express";
-export declare const asyncHandler: (fn: any) => (req: AuthRequest, res: Response, next: NextFunction) => void;
+import type { AuthRequest } from "../types/expressTypes.js";
+import type { Response, NextFunction } from "express";
+type AsyncHandlerFn = (req: AuthRequest, res: Response, next: NextFunction) => unknown | Promise<unknown>;
+export declare const asyncHandler: (fn: AsyncHandlerFn) => AsyncHandlerFn;
+export {};
 //# sourceMappingURL=asyncHandler.d.ts.map

@@ -1,9 +1,9 @@
-import { Prisma } from "../config/prisma";
+import { Prisma } from "../config/prisma.js";
 
 export const User = {
 
-    signupS : async (username,hashPswd,email)=>{
-        const result = await Prisma.User.create({
+    signupS : async (username: string,hashPswd: string,email: string)=>{
+        const result = await Prisma.user.create({
             data: {
                 username: username,
                 email: email,
@@ -12,8 +12,8 @@ export const User = {
         })
         return result;
     },
-    existS :async (username)=>{                 
-        const result = Prisma.User.findUnique({
+    existS :async (username: string)=>{                 
+        const result = Prisma.user.findUnique({
             where: {
                 username
             }

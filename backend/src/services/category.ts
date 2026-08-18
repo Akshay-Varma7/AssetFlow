@@ -1,27 +1,27 @@
-import { Prisma } from "../config/prisma";
-import {  Category as CategoryT  } from "../generated/prisma/client";
+import { Prisma } from "../config/prisma.js";
+import type {  Category as CategoryT  } from "../generated/prisma/client.js";
 
 export const Category = {
 
     //func contract-return and input
     getCategoryS : async () : Promise<CategoryT[]> =>{//empty [] acceptable
-        const result = await  Prisma.Category.findMany({// or findMany()
+        const result = await  Prisma.category.findMany({// or findMany()
             // include: {
             //     head: true
             // },
         })
         return result;
     },
-    createCategoryS : async (category_name) : Promise<CategoryT | null> =>{
-        const result = await  Prisma.Category.create({
+    createCategoryS : async (category_name: string) : Promise<CategoryT | null> =>{
+        const result = await  Prisma.category.create({
             data: {
                name: category_name
             },
         })
         return result;
     },
-    deleteCategoryS : async (Id) : Promise<CategoryT | null> =>{
-        const result = await Prisma.Category.delete({
+    deleteCategoryS : async (Id: number) : Promise<CategoryT | null> =>{
+        const result = await Prisma.category.delete({
             where: {
                 id: Id
             },

@@ -1,3 +1,3 @@
-export declare const signup: (req: import("../types").AuthRequest, res: import("express").Response, next: import("express").NextFunction) => void;
-export declare const signin: (req: import("../types").AuthRequest, res: import("express").Response, next: import("express").NextFunction) => void;
+export declare const signup: (req: import("../types/expressTypes.js").AuthRequest, res: import("express").Response, next: import("express").NextFunction) => unknown | Promise<unknown>;
+export declare const signin: (req: import("../types/expressTypes.js").AuthRequest, res: import("express").Response, next: import("express").NextFunction) => unknown | Promise<unknown>;
 //# sourceMappingURL=user.d.ts.map

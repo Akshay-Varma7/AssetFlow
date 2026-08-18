@@ -1,5 +1,6 @@
-import { asyncHandler } from "../helper/asyncHandler";
-import { Category } from "../services";
+import { asyncHandler } from "../helper/asyncHandler.js";
+import { Category } from "../services/index.js";
+import { ApiError } from "../helper/ApiError.js";
 
 export const getCategoryC = asyncHandler(async (req,res)=>{
     const categories = await Category.getCategoryS();
@@ -13,14 +14,17 @@ export const createCategoryC = asyncHandler(async (req,res)=>{
 
     const category = await Category.createCategoryS(details.name);
 
-    res.status(200).json({message: "successfully added category",department});
+    res.status(200).json({message: "successfully added category",category});
 
 });
 
 export const deleteCategoryC = asyncHandler(async (req,res)=>{//
-    const deptId = req.params.id;//from query 
+    const categoryId = Number(req.params.id);//from query 
 
-    const result = await Category.deleteCategoryS(deptId);
+    if (Number.isNaN(categoryId)) {
+        throw new ApiError(400, "Invalid category ID");
+    }
+    const result = await Category.deleteCategoryS(categoryId);
 
     res.status(200).json({message: "successfully deleted category",result});
 

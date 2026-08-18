@@ -1,7 +1,14 @@
+import type { Department as DepartmentT } from "../generated/prisma/client.js";
+interface deptDetails {
+    department_name: string;
+    headId: number;
+    parent_deptId: number;
+}
 export declare const Department: {
-    getDeptS: () => Promise<any>;
-    createDeptS: (department_name: any, head: any, parent_department: any) => Promise<any>;
-    renameDeptS: (deptId: any, newDeptName: any) => Promise<any>;
-    deleteDeptS: (deptId: any) => Promise<any>;
+    getDeptS: () => Promise<DepartmentT[]>;
+    createDeptS: (details: deptDetails) => Promise<DepartmentT | null>;
+    renameDeptS: (deptId: number, newDeptName: string) => Promise<DepartmentT | null>;
+    deleteDeptS: (Id: number) => Promise<DepartmentT | null>;
 };
+export {};
 //# sourceMappingURL=department.d.ts.map

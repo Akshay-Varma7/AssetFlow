@@ -1,19 +1,17 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.User = void 0;
-const prisma_1 = require("../config/prisma");
-exports.User = {
-    signupS: async (username, hashPswd) => {
-        const result = await prisma_1.Prisma.User.create({
+import { Prisma } from "../config/prisma.js";
+export const User = {
+    signupS: async (username, hashPswd, email) => {
+        const result = await Prisma.user.create({
             data: {
                 username: username,
+                email: email,
                 password: hashPswd
             }
         });
         return result;
     },
     existS: async (username) => {
-        const result = prisma_1.Prisma.User.findUnique({
+        const result = Prisma.user.findUnique({
             where: {
                 username
             }

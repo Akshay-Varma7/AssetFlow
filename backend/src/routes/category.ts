@@ -1,6 +1,6 @@
 import express from "express";
-import { getCategoryC, createCategoryC, deleteCategoryC } from "../controllers";
-import { authMW , accessMW } from "../middlewares";
+import { getCategoryC, createCategoryC, deleteCategoryC } from "../controllers/index.js";
+import { authMW , accessMW } from "../middlewares/index.js";
 
 const router = express.Router();
 

@@ -1,0 +1,1 @@
+{"version":3,"file":"person.d.ts","sourceRoot":"","sources":["../../src/services/person.ts"],"names":[],"mappings":"AACA,OAAO,KAAK,EAAE,IAAI,EAAE,MAAM,+BAA+B,CAAC;AAC1D,OAAO,KAAK,EAAE,IAAI,EAAE,MAAM,kBAAkB,CAAC;AAE7C,eAAO,MAAM,MAAM;IACf,UAAU,QAAc,OAAO,CAAC,IAAI,EAAE,CAAC;IAKvC,aAAa,aAAmB,MAAM,WAAS,IAAI,KAAI,OAAO,CAAC,IAAI,GAAG,IAAI,CAAC;CAa9E,CAAA"}

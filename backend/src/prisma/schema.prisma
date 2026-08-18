@@ -14,7 +14,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  // url = env("DATABASE_URL")-WHILE making an instance
+  // url = env("DATABASE_URL")-WHILE making an instance ->in prisma.config.ts
 }
 
 //***whenever type as a TABLE_NAME means a virtual relation -> hence going to have a relation(fields,relation) or [] for back

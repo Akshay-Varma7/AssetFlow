@@ -1,14 +1,15 @@
-import { Prisma } from "../config/prisma";
-import { User } from "../generated/prisma/client";
+import { Prisma } from "../config/prisma.js";
+import type { User } from "../generated/prisma/client.js";
+import type { Role } from "../types/role.js";
 
 export const Person = {
     getPersonS : async () : Promise<User[]> =>{//empty [] acceptable
-        const result = await  Prisma.User.findMany({// or findMany()
+        const result = await  Prisma.user.findMany({// or findMany()
         })
         return result;
     },
-    updatePersonS : async (personId,newRole) : Promise<User | null> =>{//tc: he has same role as new-client api
-            const result = await  Prisma.User.update({
+    updatePersonS : async (personId:number,newRole:Role) : Promise<User | null> =>{//tc: he has same role as new-client api
+            const result = await  Prisma.user.update({
                 where: {
                     id: personId
                 },

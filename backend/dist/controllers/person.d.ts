@@ -1,0 +1,3 @@
+export declare const getPersonC: (req: import("../types/expressTypes.js").AuthRequest, res: import("express").Response, next: import("express").NextFunction) => unknown | Promise<unknown>;
+export declare const updatePersonC: (req: import("../types/expressTypes.js").AuthRequest, res: import("express").Response, next: import("express").NextFunction) => unknown | Promise<unknown>;
+//# sourceMappingURL=person.d.ts.map

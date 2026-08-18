@@ -105,7 +105,7 @@ export type UserGroupByOutputType = {
     email: string;
     password: string;
     roles: $Enums.Role[];
-    deptId: number;
+    deptId: number | null;
     _count: UserCountAggregateOutputType | null;
     _avg: UserAvgAggregateOutputType | null;
     _sum: UserSumAggregateOutputType | null;
@@ -124,8 +124,8 @@ export type UserWhereInput = {
     email?: Prisma.StringFilter<"User"> | string;
     password?: Prisma.StringFilter<"User"> | string;
     roles?: Prisma.EnumRoleNullableListFilter<"User">;
-    deptId?: Prisma.IntFilter<"User"> | number;
-    department?: Prisma.XOR<Prisma.DepartmentScalarRelationFilter, Prisma.DepartmentWhereInput>;
+    deptId?: Prisma.IntNullableFilter<"User"> | number | null;
+    department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null;
     headOf?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null;
     allocated_to?: Prisma.AllocationListRelationFilter;
 };
@@ -135,7 +135,7 @@ export type UserOrderByWithRelationInput = {
     email?: Prisma.SortOrder;
     password?: Prisma.SortOrder;
     roles?: Prisma.SortOrder;
-    deptId?: Prisma.SortOrder;
+    deptId?: Prisma.SortOrderInput | Prisma.SortOrder;
     department?: Prisma.DepartmentOrderByWithRelationInput;
     headOf?: Prisma.DepartmentOrderByWithRelationInput;
     allocated_to?: Prisma.AllocationOrderByRelationAggregateInput;
@@ -149,8 +149,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
     NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[];
     password?: Prisma.StringFilter<"User"> | string;
     roles?: Prisma.EnumRoleNullableListFilter<"User">;
-    deptId?: Prisma.IntFilter<"User"> | number;
-    department?: Prisma.XOR<Prisma.DepartmentScalarRelationFilter, Prisma.DepartmentWhereInput>;
+    deptId?: Prisma.IntNullableFilter<"User"> | number | null;
+    department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null;
     headOf?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null;
     allocated_to?: Prisma.AllocationListRelationFilter;
 }, "id" | "username" | "email">;
@@ -160,7 +160,7 @@ export type UserOrderByWithAggregationInput = {
     email?: Prisma.SortOrder;
     password?: Prisma.SortOrder;
     roles?: Prisma.SortOrder;
-    deptId?: Prisma.SortOrder;
+    deptId?: Prisma.SortOrderInput | Prisma.SortOrder;
     _count?: Prisma.UserCountOrderByAggregateInput;
     _avg?: Prisma.UserAvgOrderByAggregateInput;
     _max?: Prisma.UserMaxOrderByAggregateInput;
@@ -176,14 +176,14 @@ export type UserScalarWhereWithAggregatesInput = {
     email?: Prisma.StringWithAggregatesFilter<"User"> | string;
     password?: Prisma.StringWithAggregatesFilter<"User"> | string;
     roles?: Prisma.EnumRoleNullableListFilter<"User">;
-    deptId?: Prisma.IntWithAggregatesFilter<"User"> | number;
+    deptId?: Prisma.IntNullableWithAggregatesFilter<"User"> | number | null;
 };
 export type UserCreateInput = {
     username: string;
     email: string;
     password: string;
     roles?: Prisma.UserCreaterolesInput | $Enums.Role[];
-    department: Prisma.DepartmentCreateNestedOneWithoutMembersInput;
+    department?: Prisma.DepartmentCreateNestedOneWithoutMembersInput;
     headOf?: Prisma.DepartmentCreateNestedOneWithoutHeadInput;
     allocated_to?: Prisma.AllocationCreateNestedManyWithoutAllocated_toInput;
 };
@@ -193,7 +193,7 @@ export type UserUncheckedCreateInput = {
     email: string;
     password: string;
     roles?: Prisma.UserCreaterolesInput | $Enums.Role[];
-    deptId: number;
+    deptId?: number | null;
     headOf?: Prisma.DepartmentUncheckedCreateNestedOneWithoutHeadInput;
     allocated_to?: Prisma.AllocationUncheckedCreateNestedManyWithoutAllocated_toInput;
 };
@@ -202,7 +202,7 @@ export type UserUpdateInput = {
     email?: Prisma.StringFieldUpdateOperationsInput | string;
     password?: Prisma.StringFieldUpdateOperationsInput | string;
     roles?: Prisma.UserUpdaterolesInput | $Enums.Role[];
-    department?: Prisma.DepartmentUpdateOneRequiredWithoutMembersNestedInput;
+    department?: Prisma.DepartmentUpdateOneWithoutMembersNestedInput;
     headOf?: Prisma.DepartmentUpdateOneWithoutHeadNestedInput;
     allocated_to?: Prisma.AllocationUpdateManyWithoutAllocated_toNestedInput;
 };
@@ -212,7 +212,7 @@ export type UserUncheckedUpdateInput = {
     email?: Prisma.StringFieldUpdateOperationsInput | string;
     password?: Prisma.StringFieldUpdateOperationsInput | string;
     roles?: Prisma.UserUpdaterolesInput | $Enums.Role[];
-    deptId?: Prisma.IntFieldUpdateOperationsInput | number;
+    deptId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
     headOf?: Prisma.DepartmentUncheckedUpdateOneWithoutHeadNestedInput;
     allocated_to?: Prisma.AllocationUncheckedUpdateManyWithoutAllocated_toNestedInput;
 };
@@ -222,7 +222,7 @@ export type UserCreateManyInput = {
     email: string;
     password: string;
     roles?: Prisma.UserCreaterolesInput | $Enums.Role[];
-    deptId: number;
+    deptId?: number | null;
 };
 export type UserUpdateManyMutationInput = {
     username?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -236,7 +236,7 @@ export type UserUncheckedUpdateManyInput = {
     email?: Prisma.StringFieldUpdateOperationsInput | string;
     password?: Prisma.StringFieldUpdateOperationsInput | string;
     roles?: Prisma.UserUpdaterolesInput | $Enums.Role[];
-    deptId?: Prisma.IntFieldUpdateOperationsInput | number;
+    deptId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
 };
 export type EnumRoleNullableListFilter<$PrismaModel = never> = {
     equals?: $Enums.Role[] | Prisma.ListEnumRoleFieldRefInput<$PrismaModel> | null;
@@ -299,6 +299,13 @@ export type UserUpdaterolesInput = {
 };
 export type IntFieldUpdateOperationsInput = {
     set?: number;
+    increment?: number;
+    decrement?: number;
+    multiply?: number;
+    divide?: number;
+};
+export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null;
     increment?: number;
     decrement?: number;
     multiply?: number;
@@ -371,7 +378,7 @@ export type UserCreateWithoutHeadOfInput = {
     email: string;
     password: string;
     roles?: Prisma.UserCreaterolesInput | $Enums.Role[];
-    department: Prisma.DepartmentCreateNestedOneWithoutMembersInput;
+    department?: Prisma.DepartmentCreateNestedOneWithoutMembersInput;
     allocated_to?: Prisma.AllocationCreateNestedManyWithoutAllocated_toInput;
 };
 export type UserUncheckedCreateWithoutHeadOfInput = {
@@ -380,7 +387,7 @@ export type UserUncheckedCreateWithoutHeadOfInput = {
     email: string;
     password: string;
     roles?: Prisma.UserCreaterolesInput | $Enums.Role[];
-    deptId: number;
+    deptId?: number | null;
     allocated_to?: Prisma.AllocationUncheckedCreateNestedManyWithoutAllocated_toInput;
 };
 export type UserCreateOrConnectWithoutHeadOfInput = {
@@ -426,7 +433,7 @@ export type UserUpdateWithoutHeadOfInput = {
     email?: Prisma.StringFieldUpdateOperationsInput | string;
     password?: Prisma.StringFieldUpdateOperationsInput | string;
     roles?: Prisma.UserUpdaterolesInput | $Enums.Role[];
-    department?: Prisma.DepartmentUpdateOneRequiredWithoutMembersNestedInput;
+    department?: Prisma.DepartmentUpdateOneWithoutMembersNestedInput;
     allocated_to?: Prisma.AllocationUpdateManyWithoutAllocated_toNestedInput;
 };
 export type UserUncheckedUpdateWithoutHeadOfInput = {
@@ -435,7 +442,7 @@ export type UserUncheckedUpdateWithoutHeadOfInput = {
     email?: Prisma.StringFieldUpdateOperationsInput | string;
     password?: Prisma.StringFieldUpdateOperationsInput | string;
     roles?: Prisma.UserUpdaterolesInput | $Enums.Role[];
-    deptId?: Prisma.IntFieldUpdateOperationsInput | number;
+    deptId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
     allocated_to?: Prisma.AllocationUncheckedUpdateManyWithoutAllocated_toNestedInput;
 };
 export type UserUpsertWithWhereUniqueWithoutDepartmentInput = {
@@ -460,14 +467,14 @@ export type UserScalarWhereInput = {
     email?: Prisma.StringFilter<"User"> | string;
     password?: Prisma.StringFilter<"User"> | string;
     roles?: Prisma.EnumRoleNullableListFilter<"User">;
-    deptId?: Prisma.IntFilter<"User"> | number;
+    deptId?: Prisma.IntNullableFilter<"User"> | number | null;
 };
 export type UserCreateWithoutAllocated_toInput = {
     username: string;
     email: string;
     password: string;
     roles?: Prisma.UserCreaterolesInput | $Enums.Role[];
-    department: Prisma.DepartmentCreateNestedOneWithoutMembersInput;
+    department?: Prisma.DepartmentCreateNestedOneWithoutMembersInput;
     headOf?: Prisma.DepartmentCreateNestedOneWithoutHeadInput;
 };
 export type UserUncheckedCreateWithoutAllocated_toInput = {
@@ -476,7 +483,7 @@ export type UserUncheckedCreateWithoutAllocated_toInput = {
     email: string;
     password: string;
     roles?: Prisma.UserCreaterolesInput | $Enums.Role[];
-    deptId: number;
+    deptId?: number | null;
     headOf?: Prisma.DepartmentUncheckedCreateNestedOneWithoutHeadInput;
 };
 export type UserCreateOrConnectWithoutAllocated_toInput = {
@@ -497,7 +504,7 @@ export type UserUpdateWithoutAllocated_toInput = {
     email?: Prisma.StringFieldUpdateOperationsInput | string;
     password?: Prisma.StringFieldUpdateOperationsInput | string;
     roles?: Prisma.UserUpdaterolesInput | $Enums.Role[];
-    department?: Prisma.DepartmentUpdateOneRequiredWithoutMembersNestedInput;
+    department?: Prisma.DepartmentUpdateOneWithoutMembersNestedInput;
     headOf?: Prisma.DepartmentUpdateOneWithoutHeadNestedInput;
 };
 export type UserUncheckedUpdateWithoutAllocated_toInput = {
@@ -506,7 +513,7 @@ export type UserUncheckedUpdateWithoutAllocated_toInput = {
     email?: Prisma.StringFieldUpdateOperationsInput | string;
     password?: Prisma.StringFieldUpdateOperationsInput | string;
     roles?: Prisma.UserUpdaterolesInput | $Enums.Role[];
-    deptId?: Prisma.IntFieldUpdateOperationsInput | number;
+    deptId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
     headOf?: Prisma.DepartmentUncheckedUpdateOneWithoutHeadNestedInput;
 };
 export type UserCreateManyDepartmentInput = {
@@ -559,7 +566,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
     password?: boolean;
     roles?: boolean;
     deptId?: boolean;
-    department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>;
+    department?: boolean | Prisma.User$departmentArgs<ExtArgs>;
     headOf?: boolean | Prisma.User$headOfArgs<ExtArgs>;
     allocated_to?: boolean | Prisma.User$allocated_toArgs<ExtArgs>;
     _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>;
@@ -571,7 +578,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
     password?: boolean;
     roles?: boolean;
     deptId?: boolean;
-    department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>;
+    department?: boolean | Prisma.User$departmentArgs<ExtArgs>;
 }, ExtArgs["result"]["user"]>;
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
@@ -580,7 +587,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
     password?: boolean;
     roles?: boolean;
     deptId?: boolean;
-    department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>;
+    department?: boolean | Prisma.User$departmentArgs<ExtArgs>;
 }, ExtArgs["result"]["user"]>;
 export type UserSelectScalar = {
     id?: boolean;
@@ -592,21 +599,21 @@ export type UserSelectScalar = {
 };
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "email" | "password" | "roles" | "deptId", ExtArgs["result"]["user"]>;
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-    department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>;
+    department?: boolean | Prisma.User$departmentArgs<ExtArgs>;
     headOf?: boolean | Prisma.User$headOfArgs<ExtArgs>;
     allocated_to?: boolean | Prisma.User$allocated_toArgs<ExtArgs>;
     _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-    department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>;
+    department?: boolean | Prisma.User$departmentArgs<ExtArgs>;
 };
 export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-    department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>;
+    department?: boolean | Prisma.User$departmentArgs<ExtArgs>;
 };
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     name: "User";
     objects: {
-        department: Prisma.$DepartmentPayload<ExtArgs>;
+        department: Prisma.$DepartmentPayload<ExtArgs> | null;
         headOf: Prisma.$DepartmentPayload<ExtArgs> | null;
         allocated_to: Prisma.$AllocationPayload<ExtArgs>[];
     };
@@ -616,7 +623,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
         email: string;
         password: string;
         roles: $Enums.Role[];
-        deptId: number;
+        deptId: number | null;
     }, ExtArgs["result"]["user"]>;
     composites: {};
 };
@@ -669,7 +676,7 @@ export interface UserDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
 }
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise";
-    department<T extends Prisma.DepartmentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DepartmentDefaultArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>;
+    department<T extends Prisma.User$departmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$departmentArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>;
     headOf<T extends Prisma.User$headOfArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$headOfArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>;
     allocated_to<T extends Prisma.User$allocated_toArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$allocated_toArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): runtime.Types.Utils.JsPromise<TResult1 | TResult2>;
@@ -783,6 +790,12 @@ export type UserDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     where?: Prisma.UserWhereInput;
     limit?: number;
+};
+export type User$departmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    select?: Prisma.DepartmentSelect<ExtArgs> | null;
+    omit?: Prisma.DepartmentOmit<ExtArgs> | null;
+    include?: Prisma.DepartmentInclude<ExtArgs> | null;
+    where?: Prisma.DepartmentWhereInput;
 };
 export type User$headOfArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.DepartmentSelect<ExtArgs> | null;

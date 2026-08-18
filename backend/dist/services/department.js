@@ -1,28 +1,33 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.Department = void 0;
-const prisma_1 = require("../config/prisma");
-exports.Department = {
+import { Prisma } from "../config/prisma.js";
+export const Department = {
     getDeptS: async () => {
-        const result = await prisma_1.Prisma.Department.findMany({
+        const result = await Prisma.department.findMany({
             include: {
                 head: true
             },
         });
         return result;
     },
-    createDeptS: async (department_name, head, parent_department) => {
-        const result = await prisma_1.Prisma.Department.create({
+    createDeptS: async (details) => {
+        const result = await Prisma.department.create({
             data: {
-                department_name: department_name,
-                head: head,
-                parent_department: parent_department
+                department_name: details.department_name,
+                head: {
+                    connect: {
+                        id: details.headId
+                    }
+                },
+                parent_department: {
+                    connect: {
+                        id: details.parent_deptId
+                    }
+                }
             },
         });
         return result;
     },
     renameDeptS: async (deptId, newDeptName) => {
-        const result = await prisma_1.Prisma.Department.update({
+        const result = await Prisma.department.update({
             where: {
                 id: deptId
             },
@@ -32,10 +37,10 @@ exports.Department = {
         });
         return result;
     },
-    deleteDeptS: async (deptId) => {
-        const result = await prisma_1.Prisma.Department.delete({
+    deleteDeptS: async (Id) => {
+        const result = await Prisma.department.delete({
             where: {
-                id: deptId
+                id: Id
             },
         });
         return result;

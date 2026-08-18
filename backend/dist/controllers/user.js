@@ -1,35 +1,32 @@
-"use strict";
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.signin = exports.signup = void 0;
-const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
-const bcrypt_1 = __importDefault(require("bcrypt"));
-const asyncHandler_1 = require("../helper/asyncHandler");
-const services_1 = require("../services");
-const types_1 = require("../types");
-exports.signup = (0, asyncHandler_1.asyncHandler)(async (req, res) => {
-    const { username, password } = req.body;
-    const hashPswd = await bcrypt_1.default.hash(password, 5);
-    const result = await services_1.User.signupS();
+import jwt from "jsonwebtoken";
+import b from "bcrypt";
+import { asyncHandler } from "../helper/asyncHandler.js";
+import { User } from "../services/index.js";
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) {
+    throw new Error("JWT_SECRET is not defined");
+}
+export const signup = asyncHandler(async (req, res) => {
+    const { username, password, email } = req.body;
+    const hashPswd = await b.hash(password, 5);
+    const result = await User.signupS(username, hashPswd, email);
     res.status(200).json({
         message: "user signed up!",
         result
     });
 });
-exports.signin = (0, asyncHandler_1.asyncHandler)(async (req, res) => {
+export const signin = asyncHandler(async (req, res) => {
     const { username, password } = req.body;
-    const userExist = await services_1.User.existS(username);
+    const userExist = await User.existS(username);
     if (userExist) {
-        const isMatch = await bcrypt_1.default.compare(password, userExist.password);
+        const isMatch = await b.compare(password, userExist.password);
         if (isMatch) {
             const payload = {
                 username: username,
                 roles: userExist.roles,
                 userId: userExist.id
             };
-            const token = jsonwebtoken_1.default.sign(payload, JWT_SECRET, { expiresIn: "15m" });
+            const token = jwt.sign(payload, JWT_SECRET, { expiresIn: "15m" });
             res.cookie("token", token, { maxAge: 15 * 60 * 1000 });
             res.json({ message: "login successful" });
         }

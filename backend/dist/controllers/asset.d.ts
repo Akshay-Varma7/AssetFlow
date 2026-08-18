@@ -1,0 +1,3 @@
+export declare const getAssetC: (req: import("../types/expressTypes.js").AuthRequest, res: import("express").Response, next: import("express").NextFunction) => unknown | Promise<unknown>;
+export declare const createAssetC: (req: import("../types/expressTypes.js").AuthRequest, res: import("express").Response, next: import("express").NextFunction) => unknown | Promise<unknown>;
+//# sourceMappingURL=asset.d.ts.map

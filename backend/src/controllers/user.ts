@@ -1,10 +1,14 @@
 //use try catch here only if want custom errors and this wld bubble up-?
 import jwt from "jsonwebtoken";//sign,verify,decode
 import b from "bcrypt";
-import { asyncHandler } from "../helper/asyncHandler";
-import { User } from "../services";
-import { JwtPayload } from "../types";
+import { asyncHandler } from "../helper/asyncHandler.js";
+import { User } from "../services/index.js";
+import type { JwtPayload } from "../types/index.js";
 
+const JWT_SECRET = process.env.JWT_SECRET;//pattern to not hide as string
+if (!JWT_SECRET) {
+    throw new Error("JWT_SECRET is not defined");
+}
 //signup username email and pswd but for 
 
 export const signup = asyncHandler(async (req,res)=>{

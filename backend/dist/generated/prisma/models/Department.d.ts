@@ -229,10 +229,6 @@ export type DepartmentUncheckedUpdateManyInput = {
     parent_deptId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
     status?: Prisma.EnumDepartment_StatusFieldUpdateOperationsInput | $Enums.Department_Status;
 };
-export type DepartmentScalarRelationFilter = {
-    is?: Prisma.DepartmentWhereInput;
-    isNot?: Prisma.DepartmentWhereInput;
-};
 export type DepartmentNullableScalarRelationFilter = {
     is?: Prisma.DepartmentWhereInput | null;
     isNot?: Prisma.DepartmentWhereInput | null;
@@ -291,10 +287,12 @@ export type DepartmentUncheckedCreateNestedOneWithoutHeadInput = {
     connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutHeadInput;
     connect?: Prisma.DepartmentWhereUniqueInput;
 };
-export type DepartmentUpdateOneRequiredWithoutMembersNestedInput = {
+export type DepartmentUpdateOneWithoutMembersNestedInput = {
     create?: Prisma.XOR<Prisma.DepartmentCreateWithoutMembersInput, Prisma.DepartmentUncheckedCreateWithoutMembersInput>;
     connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutMembersInput;
     upsert?: Prisma.DepartmentUpsertWithoutMembersInput;
+    disconnect?: Prisma.DepartmentWhereInput | boolean;
+    delete?: Prisma.DepartmentWhereInput | boolean;
     connect?: Prisma.DepartmentWhereUniqueInput;
     update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutMembersInput, Prisma.DepartmentUpdateWithoutMembersInput>, Prisma.DepartmentUncheckedUpdateWithoutMembersInput>;
 };
@@ -357,13 +355,6 @@ export type DepartmentUpdateManyWithoutParent_departmentNestedInput = {
     update?: Prisma.DepartmentUpdateWithWhereUniqueWithoutParent_departmentInput | Prisma.DepartmentUpdateWithWhereUniqueWithoutParent_departmentInput[];
     updateMany?: Prisma.DepartmentUpdateManyWithWhereWithoutParent_departmentInput | Prisma.DepartmentUpdateManyWithWhereWithoutParent_departmentInput[];
     deleteMany?: Prisma.DepartmentScalarWhereInput | Prisma.DepartmentScalarWhereInput[];
-};
-export type NullableIntFieldUpdateOperationsInput = {
-    set?: number | null;
-    increment?: number;
-    decrement?: number;
-    multiply?: number;
-    divide?: number;
 };
 export type DepartmentUncheckedUpdateManyWithoutParent_departmentNestedInput = {
     create?: Prisma.XOR<Prisma.DepartmentCreateWithoutParent_departmentInput, Prisma.DepartmentUncheckedCreateWithoutParent_departmentInput> | Prisma.DepartmentCreateWithoutParent_departmentInput[] | Prisma.DepartmentUncheckedCreateWithoutParent_departmentInput[];

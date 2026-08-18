@@ -9,7 +9,7 @@
     // See also https://aka.ms/tsconfig/module
     "module": "nodenext",
     "target": "esnext",
-    "types": [],
+    "types": ["node"],//eplicitly saying
     // For nodejs:
     // "lib": ["esnext"],
     // "types": ["node"],
@@ -45,5 +45,5 @@
     // "noImplicitAny": true,
     "removeComments": true
   },
-  "exclude": ["./src/types"]//imp
+  // "exclude": ["./src/types"]//imp if done ts wont find 
 }

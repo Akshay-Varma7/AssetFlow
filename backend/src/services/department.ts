@@ -1,32 +1,45 @@
 //balance btw writing 40 and new learning 60
 // import type Department = require("../generated/prisma/browser");-browser?
 // import type browser = require("../generated/prisma/browser");
-import { Prisma } from "../config/prisma";
-import { Department } from "../generated/prisma/client";
+import { Prisma } from "../config/prisma.js";
+import type { Department as DepartmentT } from "../generated/prisma/client.js";
 
+interface deptDetails {
+    department_name: string;
+    headId: number;
+    parent_deptId: number;
+}
 export const Department = {
 
     //func contract-return and input
-    getDeptS : async () : Promise<Department[]> =>{//empty [] acceptable
-        const result = await  Prisma.Department.findMany({// or findMany()
+    getDeptS : async () : Promise<DepartmentT[]> =>{//empty [] acceptable
+        const result = await  Prisma.department.findMany({// or findMany()
             include: {
                 head: true
             },
         })
         return result;
     },
-    createDeptS : async (department_name,head,parent_department) : Promise<Department | null> =>{
-        const result = await  Prisma.Department.create({
+    createDeptS : async (details: deptDetails) : Promise<DepartmentT | null> =>{
+        const result = await  Prisma.department.create({
             data: {
-                department_name: department_name,
-                head: head,//not req.user.userId
-                parent_department: parent_department
+                department_name: details.department_name,
+                head: {
+                    connect: {//Find the User (or any) whose unique field id equals this value
+                        id: details.headId
+                    }
+                },//not req.user.userId
+                parent_department: {
+                    connect: {
+                        id: details.parent_deptId
+                    }
+                }
             },
         })
         return result;
     },
-    renameDeptS : async (deptId,newDeptName) : Promise<Department | null> =>{
-        const result = await  Prisma.Department.update({
+    renameDeptS : async (deptId:number,newDeptName:string) : Promise<DepartmentT | null> =>{
+        const result = await  Prisma.department.update({
             where: {
                 id: deptId
             },
@@ -36,8 +49,8 @@ export const Department = {
         })
         return result;
     },
-    deleteDeptS : async (Id) : Promise<Department | null> =>{
-        const result = await Prisma.Department.delete({
+    deleteDeptS : async (Id:number) : Promise<DepartmentT | null> =>{
+        const result = await Prisma.department.delete({
             where: {
                 id: Id
             },

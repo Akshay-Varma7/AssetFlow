@@ -1,10 +1,14 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.Prisma = void 0;
-const client_1 = require("@prisma/client");
-exports.Prisma = new client_1.PrismaClient({
-    datasource: {
-        url: env(process.env.DATABASE_URL)
-    }
+import "dotenv/config";
+import { PrismaClient } from "../generated/prisma/client.js";
+import { PrismaPg } from "@prisma/adapter-pg";
+const connectionString = process.env.DATABASE_URL;
+if (!connectionString) {
+    throw new Error("DATABASE_URL is not defined");
+}
+const adapter = new PrismaPg({
+    connectionString,
+});
+export const Prisma = new PrismaClient({
+    adapter,
 });
 //# sourceMappingURL=prisma.js.map

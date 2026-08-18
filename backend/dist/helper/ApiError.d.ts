@@ -1,4 +1,6 @@
 export declare class ApiError extends Error {
-    constructor(status: any, msg: any, isOperational?: boolean);
+    statusCode: number;
+    isOperational: boolean;
+    constructor(status: number, msg: string, isOperational?: boolean);
 }
 //# sourceMappingURL=ApiError.d.ts.map

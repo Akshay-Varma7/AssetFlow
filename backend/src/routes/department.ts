@@ -1,6 +1,6 @@
 import express from "express";
-import { getDeptC, createDeptC, renameDeptC, deleteDeptC } from "../controllers";
-import { authMW , accessMW } from "../middlewares";
+import { getDeptC, createDeptC, renameDeptC, deleteDeptC } from "../controllers/index.js";
+import { authMW , accessMW } from "../middlewares/index.js";
 
 const router = express.Router();
 

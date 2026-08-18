@@ -1,7 +1,7 @@
-import { Role } from "../types";
+import type { Role } from "../types/role.js";
 export interface JwtPayload {
     username: String;
     roles: Role[];
-    userId: Int;
+    userId: number;
 }
 //# sourceMappingURL=jwtPayload.d.ts.map

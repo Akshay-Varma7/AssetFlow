@@ -2,26 +2,27 @@
 import type e = require("express");
 
 //our error: location,error,field
-import { Request , Response , NextFunction } from "express";
-import { AnyZodObject , ZodError } from "zod/v3";
+import type { Request , Response , NextFunction } from "express";
+import  { ZodError } from "zod";
+import type { AnyZodObject } from "zod/v3";
 
 interface ValidationSchemas {
     body?: AnyZodObject;//any zod schema
     params?: AnyZodObject;
 }
 
-const ValidateRequest = (schemas: ValidationSchemas) => {//ip ok ,return ntg
+export const ValidateRequest = (schemas: ValidationSchemas) => {//ip ok ,return ntg
     return async (req:Request,res:Response,next:NextFunction) => {
         const errors: { location: string; message: string; field: string }[] = [];
 
         // try{
         //req.body
         if(schemas.body){
-            const result = await schemas.body.safeParseAsync(req.body);//success,data,error-{errors: [{message,path[]}]}
+            const result = await schemas.body.safeParseAsync(req.body);//success,data,error-{issues: [{message,path[]}]}
             //zodobj.safeParseAsync-then await vs safeParse
             console.log(result);
             if(!result.success){//false//...[1,2]== 1,2
-                errors.push(...result.error.errors.map(e => ({//=>{} doesnt return obj-like defn
+                errors.push(...result.error.issues.map(e => ({//=>{} doesnt return obj-like defn
                     location: 'body',
                     field: e.path.join('.'),//['user', 'email'].join('.') = "user.email"
                     message: e.message
