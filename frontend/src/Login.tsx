@@ -19,7 +19,7 @@ export function Login(){
 
         try {
             const response = await fetch(`${BACKEND_URL}/signin`, {//2.-etch(url if params,{body only string,headers,method})
-                method: 'POST',
+                method: 'GET',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(formData),
             });
