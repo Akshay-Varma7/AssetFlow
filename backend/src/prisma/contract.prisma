@@ -1,0 +1,127 @@
+// use prisma-8
+capabilities {
+  +postgres15
+  +postgresDriver
+}
+
+enum Role {
+  @@type("pg/text@1")
+  Admin = "Admin"
+  Asset_Manager = "Asset_Manager"
+  Department_Head = "Department_Head"
+  Employee = "Employee"
+}
+
+enum Department_Status {
+  @@type("pg/text@1")
+  Active = "Active"
+  Inactive = "Inactive"
+}
+
+enum Allocation_Approval_Status {
+  @@type("pg/text@1")
+  pending = "pending"
+  allocated = "allocated"
+  rejected = "rejected"
+}
+
+enum Maintenance_Status {
+  @@type("pg/text@1")
+  pending = "pending"
+  approved = "approved"
+  rejected = "rejected"
+  in_progress = "in_progress"
+  resolved = "resolved"
+}
+
+enum Audit_Status {
+  @@type("pg/text@1")
+  pending = "pending"
+  verified = "verified"
+  missing = "missing"
+  damage = "damage"
+}
+
+model User {
+  id           Int          @id @default(autoincrement())
+  username     String       @unique
+  email        String       @unique
+  password     String
+  roles        Role[]       @default([Employee])
+  deptId       Int?
+  department   Department?  @relation(name: "DepartmentMembers", fields: [deptId], references: [id])
+  headOf       Department?  @relation(name: "DepartmentHead")
+  allocated_to Allocation[]
+}
+
+model Department {
+  id                Int               @id @default(autoincrement())
+  department_name   String            @unique
+  headId            Int               @unique
+  head              User              @relation(name: "DepartmentHead", fields: [headId], references: [id])
+  parent_deptId     Int?
+  parent_department Department?       @relation(name: "DepartmentParent", fields: [parent_deptId], references: [id])
+  status            Department_Status @default(Active)
+  members           User[]            @relation(name: "DepartmentMembers")
+  child_departments Department[]      @relation(name: "DepartmentParent")
+}
+
+model Category {
+  id     Int     @id @default(autoincrement())
+  name   String  @unique
+  assets Asset[]
+}
+
+model Asset {
+  id            Int           @id @default(autoincrement())
+  name          String
+  categoryId    Int
+  category      Category      @relation(fields: [categoryId], references: [id])
+  missing       Boolean       @default(false)
+  allocations   Allocation[]  @relation(name: "AllocatedAsset")
+  maintenances Maintenance[]  @relation(name: "MaintenanceAsset")
+  audits        Audit[]       @relation(name: "AuditAsset")
+}
+
+model Allocation {
+  id             Int                        @id @default(autoincrement())
+  assetId        Int
+  asset          Asset                      @relation(name: "AllocatedAsset", fields: [assetId], references: [id])
+  userId         Int
+  allocated_to   User                       @relation(fields: [userId], references: [id])
+  reason         String?
+  allocated_date DateTime                   @default(now())
+  return_date    DateTime?
+  status         Allocation_Approval_Status
+  location       String
+}
+
+model Resource {
+  id       Int       @id @default(autoincrement())
+  name     String    @unique
+  bookings Booking[]
+}
+
+model Booking {
+  id         Int      @id @default(autoincrement())
+  resourceId Int
+  resource   Resource @relation(fields: [resourceId], references: [id])
+  start_time DateTime
+  end_time   DateTime
+}
+
+model Maintenance {
+  id              Int                @id @default(autoincrement())
+  assetId         Int
+  asset           Asset              @relation(name: "MaintenanceAsset", fields: [assetId], references: [id])
+  technician_name String?
+  status          Maintenance_Status
+}
+
+model Audit {
+  id                Int          @id @default(autoincrement())
+  assetId           Int
+  asset             Asset        @relation(name: "AuditAsset", fields: [assetId], references: [id])
+  expected_location String
+  status            Audit_Status
+}

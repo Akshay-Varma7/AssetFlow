@@ -1,4 +1,8 @@
-import type { AuthRequest } from "../types/index.js";
-import type { Response, NextFunction } from "express";
-export declare const errorMW: (err: Error, req: AuthRequest, res: Response, next: NextFunction) => void;
+import type { ErrorRequestHandler } from 'express';
+export declare class ApiError extends Error {
+    statusCode: number;
+    isOperational: boolean;
+    constructor(statusCode: number, message: string, isOperational?: boolean);
+}
+export declare const errorMW: ErrorRequestHandler;
 //# sourceMappingURL=errorMW.d.ts.map

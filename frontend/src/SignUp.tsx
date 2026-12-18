@@ -1,49 +1,113 @@
-import "dotenv/config";//run this script
-import Box from '@mui/material/Box';
-import TextField from '@mui/material/TextField';
-import Button from '@mui/material/Button';
-import { useState } from 'react';
+import { useState, type ChangeEvent, type SubmitEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
+import type { ApiMessageResponse, AuthFormData } from './types/auth';
 
-const BACKEND_URL = process.env.BACKEND_URL;
+const BACKEND_URL: string = import.meta.env.VITE_BACKEND_URL;
 
-export function SignUp(){
-    const [formData , setFormData] = useState({ username: '', email: '',password: '' });
-    const navigate = useNavigate();  
-    // FIELDS of state and label/name of fields are same
-    const handleChange = (e: any) => {
-        setFormData({ ...formData, [e.target.name]: e.target.value });
-    };
-    const handleSubmit = async (e:any) => {
-        e.preventDefault(); //1. Prevent default browser form submission
+const INITIAL_FORM_DATA: AuthFormData = {
+  username: '',
+  email: '',
+  password: '',
+};
 
-        try {
-            const response = await fetch(`${BACKEND_URL}/signup`, {//2.-etch(url if params,{body only string,headers,method})
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(formData),
-            });
-            if (response.ok) {
-                console.log('Data sent successfully');
-                navigate('/');//3
-            }
-        } catch (error) {
-            console.error('Error submitting form:', error);
-        }
+export function SignUp() {
+  const [formData, setFormData] = useState<AuthFormData>(INITIAL_FORM_DATA);
+  const [error, setError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const navigate = useNavigate();
+
+  const handleChange = (e: ChangeEvent<HTMLInputElement>): void => {
+    const { name, value } = e.currentTarget;
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
-  //here no direct connection between raw button and field its button-state-field
-    return (<>
-        <Box 
-        component="form"
-        sx={{ '& > :not(style)': { m: 1, width: '25ch' } }}
-        noValidate
-        autoComplete="off">
-            <h1 >AssetFlow - Register Now!!!</h1>
-            <TextField id="username" label="username" variant="outlined" value={formData.username} onChange={handleChange} />
-            <TextField id="email" label="email" variant="outlined" value={formData.email} onChange={handleChange} />
-            <TextField id="password" label="password" variant="outlined" value={formData.password} onChange={handleChange}/>
 
-            <Button variant="outlined" type="submit" onClick={handleSubmit}>Submit</Button>
-        </Box>
-    </>)
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>): Promise<void> => {
+    e.preventDefault();
+    setError(null);
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch(`${BACKEND_URL}/signup`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify(formData),
+      });
+
+      const data: ApiMessageResponse = await response.json();
+
+      if (!response.ok) {
+        setError(data.message);
+        return;
+      }
+
+      navigate('/login');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Network error. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <h1>AssetFlow - Register Now</h1>
+
+      <div>
+        <label htmlFor="username">Username</label>
+        <input
+          id="username"
+          name="username"
+          type="text"
+          autoComplete="username"
+          spellCheck={false}
+          autoCorrect="off"
+          autoCapitalize="none"
+          value={formData.username}
+          onChange={handleChange}
+          required
+        />
+      </div>
+
+      <div>
+        <label htmlFor="email">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          spellCheck={false}
+          value={formData.email}
+          onChange={handleChange}
+          required
+        />
+      </div>
+
+      <div>
+        <label htmlFor="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autoComplete="new-password"
+          minLength={6}
+          value={formData.password}
+          onChange={handleChange}
+          required
+        />
+      </div>
+
+      {error && <p role="alert">{error}</p>}
+
+      <button type="submit" disabled={isSubmitting}>
+        {isSubmitting ? 'Creating Account...' : 'Create Account'}
+      </button>
+
+      <hr />
+      <p>Already have an account?</p>
+      <button type="button" onClick={() => navigate('/login')}>
+        Sign In
+      </button>
+    </form>
+  );
 }

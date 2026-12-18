@@ -1,1 +1,0 @@
-{"version":3,"file":"roleAccessMW.d.ts","sourceRoot":"","sources":["../../src/middlewares/roleAccessMW.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,WAAW,EAAE,IAAI,EAAE,MAAM,mBAAmB,CAAC;AAC3D,OAAO,KAAK,EAAE,QAAQ,EAAE,YAAY,EAAE,MAAM,SAAS,CAAC;AAItD,eAAO,MAAM,QAAQ,oBAAsB,IAAI,EAAE,WAChC,WAAW,OAAM,QAAQ,QAAO,YAAY,mDAsB5D,CAAA"}

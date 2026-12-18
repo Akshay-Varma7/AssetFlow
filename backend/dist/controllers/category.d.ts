@@ -1,4 +1,5 @@
-export declare const getCategoryC: (req: import("../types/expressTypes.js").AuthRequest, res: import("express").Response, next: import("express").NextFunction) => unknown | Promise<unknown>;
-export declare const createCategoryC: (req: import("../types/expressTypes.js").AuthRequest, res: import("express").Response, next: import("express").NextFunction) => unknown | Promise<unknown>;
-export declare const deleteCategoryC: (req: import("../types/expressTypes.js").AuthRequest, res: import("express").Response, next: import("express").NextFunction) => unknown | Promise<unknown>;
+import type { Request, Response } from 'express';
+export declare const getCategories: (_req: Request, res: Response) => Promise<void>;
+export declare const createCategory: (req: Request, res: Response) => Promise<void>;
+export declare const deleteCategory: (req: Request, res: Response) => Promise<void>;
 //# sourceMappingURL=category.d.ts.map

@@ -1,3 +1,4 @@
-export declare const signup: (req: import("../types/expressTypes.js").AuthRequest, res: import("express").Response, next: import("express").NextFunction) => unknown | Promise<unknown>;
-export declare const signin: (req: import("../types/expressTypes.js").AuthRequest, res: import("express").Response, next: import("express").NextFunction) => unknown | Promise<unknown>;
+import type { Request, Response } from 'express';
+export declare const signup: (req: Request, res: Response) => Promise<void>;
+export declare const signin: (req: Request, res: Response) => Promise<void>;
 //# sourceMappingURL=user.d.ts.map

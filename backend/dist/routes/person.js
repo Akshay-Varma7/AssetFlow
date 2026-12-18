@@ -1,12 +1,10 @@
-import express from "express";
-import { getPersonC, updatePersonC, signup, signin } from "../controllers/index.js";
-import { authMW, accessMW } from "../middlewares/index.js";
+import express from 'express';
+import { getPersons, updatePersonRole } from '../controllers/person.js';
+import { accessMW, authMW } from '../middlewares/authMW.js';
 const router = express.Router();
-router.post("/signup", signup);
-router.get("/signin", signin);
 router.use(authMW);
-router.get("/", accessMW('Admin', 'Asset_Manager'), getPersonC);
+router.get('/', accessMW('Admin', 'Asset_Manager'), getPersons);
 router.use(accessMW('Admin'));
-router.put("/", updatePersonC);
+router.put('/:id', updatePersonRole);
 export default router;
 //# sourceMappingURL=person.js.map

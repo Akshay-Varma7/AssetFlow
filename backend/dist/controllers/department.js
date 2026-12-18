@@ -1,30 +1,35 @@
-import { asyncHandler } from "../helper/asyncHandler.js";
-import { Department } from "../services/index.js";
-import { ApiError } from "../helper/ApiError.js";
-export const getDeptC = asyncHandler(async (req, res) => {
-    const departments = await Department.getDeptS();
+import { ApiError } from '../middlewares/errorMW.js';
+import { db } from '../prisma/db.js';
+export const getDepartments = async (_req, res) => {
+    const departments = await db.orm.public.Department.include('head').all();
     res.status(200).json(departments);
-});
-export const createDeptC = asyncHandler(async (req, res) => {
-    const details = req.body;
-    const department = await Department.createDeptS(details);
-    res.status(200).json({ message: "successfully added department", department });
-});
-export const renameDeptC = asyncHandler(async (req, res) => {
+};
+export const createDepartment = async (req, res) => {
+    const { department_name, headId, parent_deptId } = req.body;
+    const department = await db.orm.public.Department.create({
+        department_name,
+        headId,
+        parent_deptId: parent_deptId ?? null,
+    });
+    res.status(200).json({ message: 'successfully added department', department });
+};
+export const renameDepartment = async (req, res) => {
     const deptId = Number(req.params.id);
+    if (Number.isNaN(deptId)) {
+        throw new ApiError(400, 'Invalid department ID');
+    }
     const { newDeptName } = req.body;
-    if (Number.isNaN(deptId)) {
-        throw new ApiError(400, "Invalid department ID");
-    }
-    const result = await Department.renameDeptS(deptId, newDeptName);
-    res.status(200).json({ message: "successfully renamed department", result });
-});
-export const deleteDeptC = asyncHandler(async (req, res) => {
+    const result = await db.orm.public.Department.where({ id: deptId }).updateFirst({
+        department_name: newDeptName,
+    });
+    res.status(200).json({ message: 'successfully renamed department', result });
+};
+export const deleteDepartment = async (req, res) => {
     const deptId = Number(req.params.id);
     if (Number.isNaN(deptId)) {
-        throw new ApiError(400, "Invalid department ID");
+        throw new ApiError(400, 'Invalid department ID');
     }
-    const result = await Department.deleteDeptS(deptId);
-    res.status(200).json({ message: "successfully deleted department", result });
-});
+    const result = await db.orm.public.Department.where({ id: deptId }).deleteFirst();
+    res.status(200).json({ message: 'successfully deleted department', result });
+};
 //# sourceMappingURL=department.js.map

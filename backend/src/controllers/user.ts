@@ -1,53 +1,58 @@
-//use try catch here only if want custom errors and this wld bubble up-?
-import jwt from "jsonwebtoken";//sign,verify,decode
-import b from "bcrypt";
-import { asyncHandler } from "../helper/asyncHandler.js";
-import { User } from "../services/index.js";
-import type { JwtPayload } from "../types/index.js";
+import bcrypt from 'bcrypt';
+import type { Request, Response } from 'express';
+import jwt from 'jsonwebtoken';
+import { db } from '../prisma/db.js';
+import type { JwtPayload } from '../types.js';
 
-const JWT_SECRET = process.env.JWT_SECRET;//pattern to not hide as string
+const JWT_SECRET = process.env['JWT_SECRET'];
 if (!JWT_SECRET) {
-    throw new Error("JWT_SECRET is not defined");
+  throw new Error('JWT_SECRET is not defined');
 }
-//signup username email and pswd but for 
 
-export const signup = asyncHandler(async (req,res)=>{
-    // TODO: zod validn + hash pswd ->with status codes
-   const {username,password,email} = req.body;
-   const hashPswd = await b.hash(password,5);
+export const signup = async (req: Request, res: Response) => {
+  const { username, password, email } = req.body;
+  const hashedPassword = await bcrypt.hash(password, 10);
 
-   const result = await User.signupS(username,hashPswd,email);
+  const created = await db.orm.public.User.create({
+    username,
+    email,
+    password: hashedPassword,
+  });
+  const { password: _password, ...safeUser } = created;
 
-   res.status(200).json({
-     message: "user signed up!",
-     result
-   })
-})
+  res.status(201).json({
+    message: 'user signed up!',
+    result: safeUser,
+  });
+};
 
-export const signin = asyncHandler(async (req,res)=>{
-    const {username,password} = req.body;
-    //check in db
-    const userExist = await  User.existS(username);//record or null
+export const signin = async (req: Request, res: Response) => {
+  const { username, password } = req.body;
+  const user = await db.orm.public.User.first({ username });
 
-    if(userExist){
-        const isMatch = await b.compare(password,userExist.password);
-        if(isMatch){
-            const payload : JwtPayload = {
-                username : username,
-                roles: userExist.roles,
-                userId: userExist.id
-            }
-            const token = jwt.sign(payload,JWT_SECRET,{ expiresIn: "15m" });//access token+ more???
+  if (!user) {
+    res.status(404).json({ message: 'user dne!' });
+    return;
+  }
 
-            res.cookie("token",token,{maxAge:15*60*1000});//in this case same as token span+ 3more??
+  const isMatch = await bcrypt.compare(password, user.password);
+  if (!isMatch) {
+    res.status(401).json({ message: 'wrong password' });
+    return;
+  }
 
-            res.json({message:"login successful"});
-        }else{
-            res.json({message:"wrong password"});
-        }
-    }else{
-        res.json({
-            message: "user dne!"
-        })
-    }
-})
+  const payload: JwtPayload = {
+    username,
+    roles: user.roles,
+    userId: user.id,
+  };
+  const token = jwt.sign(payload, JWT_SECRET, { expiresIn: '15m' });
+
+  res.cookie('token', token, {
+    maxAge: 15 * 60 * 1000,
+    httpOnly: true,
+    sameSite: 'lax',
+  });
+
+  res.status(200).json({ message: 'login successful' });
+};

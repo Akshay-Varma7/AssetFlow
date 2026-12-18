@@ -1,10 +1,38 @@
-//no need to wrap this in asynchandler as this is the last none below
-import type { AuthRequest } from "../types/index.js";
-import type { Response , NextFunction ,ErrorRequestHandler } from "express";
-// import { Error } from "express"; - direct Error is of js
+import type { ErrorRequestHandler } from 'express';
 
-//or errorMw : ErrorRequestHandler = ()=>{} //already defined but req.username error
-export const errorMW = (err: Error,req: AuthRequest,res: Response,next: NextFunction): void=>{
-    res.status(500).json({message: err.message || "error"});
-    //dif and is operational?
+export class ApiError extends Error {
+  statusCode: number;
+  isOperational: boolean;
+
+  constructor(statusCode: number, message: string, isOperational = true) {
+    super(message);
+    this.statusCode = statusCode;
+    this.isOperational = isOperational;
+  }
 }
+
+export const errorMW: ErrorRequestHandler = (err, _req, res, _next) => {
+  if (err instanceof ApiError) {
+    res.status(err.statusCode).json({
+      message: err.message,
+      isOperational: err.isOperational,
+    });
+    return;
+  }
+
+  if (
+    typeof err === 'object' &&
+    err !== null &&
+    'code' in err &&
+    err.code === '23505'
+  ) {
+    res.status(409).json({
+      message: 'Resource already exists',
+      isOperational: true,
+    });
+    return;
+  }
+
+  const message = err instanceof Error ? err.message : 'Internal server error';
+  res.status(500).json({ message });
+};

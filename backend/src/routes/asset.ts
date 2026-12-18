@@ -1,17 +1,13 @@
-import express from "express";
-import { getAssetC, createAssetC } from "../controllers/index.js";
-import { authMW , accessMW } from "../middlewares/index.js";
+import express from 'express';
+import { createAsset, getAssets } from '../controllers/asset.js';
+import { accessMW, authMW } from '../middlewares/authMW.js';
 
 const router = express.Router();
 
 router.use(authMW);
-router.use(accessMW('Admin','Asset_Manager'));
+router.use(accessMW('Admin', 'Asset_Manager'));
 
-router.get("/",getAssetC);
-
-router.post("/",createAssetC);
+router.get('/', getAssets);
+router.post('/', createAsset);
 
 export default router;
-
-//request handler-mw and controllers = RequestHandler
-//error handler = ErrorRequestHandler

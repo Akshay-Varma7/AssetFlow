@@ -1,5 +1,6 @@
-export declare const getDeptC: (req: import("../types/expressTypes.js").AuthRequest, res: import("express").Response, next: import("express").NextFunction) => unknown | Promise<unknown>;
-export declare const createDeptC: (req: import("../types/expressTypes.js").AuthRequest, res: import("express").Response, next: import("express").NextFunction) => unknown | Promise<unknown>;
-export declare const renameDeptC: (req: import("../types/expressTypes.js").AuthRequest, res: import("express").Response, next: import("express").NextFunction) => unknown | Promise<unknown>;
-export declare const deleteDeptC: (req: import("../types/expressTypes.js").AuthRequest, res: import("express").Response, next: import("express").NextFunction) => unknown | Promise<unknown>;
+import type { Request, Response } from 'express';
+export declare const getDepartments: (_req: Request, res: Response) => Promise<void>;
+export declare const createDepartment: (req: Request, res: Response) => Promise<void>;
+export declare const renameDepartment: (req: Request, res: Response) => Promise<void>;
+export declare const deleteDepartment: (req: Request, res: Response) => Promise<void>;
 //# sourceMappingURL=department.d.ts.map

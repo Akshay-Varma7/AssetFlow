@@ -1,12 +1,12 @@
-import express from "express";
-import { getDeptC, createDeptC, renameDeptC, deleteDeptC } from "../controllers/index.js";
-import { authMW, accessMW } from "../middlewares/index.js";
+import express from 'express';
+import { createDepartment, deleteDepartment, getDepartments, renameDepartment, } from '../controllers/department.js';
+import { accessMW, authMW } from '../middlewares/authMW.js';
 const router = express.Router();
 router.use(authMW);
 router.use(accessMW('Admin'));
-router.get("/", getDeptC);
-router.post("/", createDeptC);
-router.put("/", renameDeptC);
-router.delete("/", deleteDeptC);
+router.get('/', getDepartments);
+router.post('/', createDepartment);
+router.put('/:id', renameDepartment);
+router.delete('/:id', deleteDepartment);
 export default router;
 //# sourceMappingURL=department.js.map

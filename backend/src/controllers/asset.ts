@@ -1,28 +1,13 @@
-//dont solve with any + treat redlines while developing only +b be careful while copy pasting
-import { asyncHandler } from "../helper/asyncHandler.js";
-import { Asset } from "../services/index.js";
+import type { Request, Response } from 'express';
+import { db } from '../prisma/db.js';
 
-export const getAssetC = asyncHandler(async (req,res)=>{
-    const assets = await Asset.getAssetS();
+export const getAssets = async (_req: Request, res: Response) => {
+  const assets = await db.orm.public.Asset.all();
+  res.status(200).json(assets);
+};
 
-    res.status(200).json(assets);
-
-});
-
-export const createAssetC = asyncHandler(async (req,res)=>{
-    const details = req.body;//-{ name,categoryId  }
-
-    const asset = await Asset.createAssetS(details.name);
-
-    res.status(200).json({message: "successfully added asset",asset});
-
-});
-
-// export const deleteCategoryC = asyncHandler(async (req,res)=>{//
-//     const deptId = req.params.id;//from query 
-
-//     const result = await Category.deleteCategoryS(deptId);
-
-//     res.status(200).json({message: "successfully deleted category",result});
-
-// }) 
+export const createAsset = async (req: Request, res: Response) => {
+  const { name, categoryId } = req.body;
+  const asset = await db.orm.public.Asset.create({ name, categoryId });
+  res.status(200).json({ message: 'successfully added asset', asset });
+};

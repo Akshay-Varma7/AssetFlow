@@ -2,26 +2,38 @@
   "name": "backend",
   "version": "1.0.0",
   "type": "module",
-  "description": "",
-  "main": "index.js",
+  "description": "AssetFlow backend API (Express 5 + TypeScript + Prisma 8)",
+  "main": "dist/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "build": "tsc -b",
+    "typecheck": "tsc --noEmit",
     "start": "node dist/server.js",
-    "dev": "npm run build && npm run start"
+    "dev": "tsx watch src/server.ts",
+    "contract:emit": "prisma contract emit",
+    "contract:format": "prisma contract format",
+    "migration:plan": "prisma migration plan",
+    "db:init": "prisma db init",
+    "db:update": "prisma db update",
+    "db:migrate": "prisma db migrate",
+    "db:verify": "prisma db verify",
+    "db:sign": "prisma db sign"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@prisma/adapter-pg": "^7.9.1",
-    "@prisma/client": "^7.8.0",
+    "@prisma/orm-family-sql": "8.0.0-rc.29",
+    "@prisma/orm-framework": "8.0.0-rc.29",
+    "@prisma/orm-postgres": "8.0.0-rc.29",
+    "@prisma/orm-target-postgres": "8.0.0-rc.29",
+    "@prisma/orm-toolchain": "8.0.0-rc.29",
     "bcrypt": "^6.0.0",
     "cookie-parser": "^1.4.7",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
-    "pg": "^8.23.0",
+    "pg": "^8.23.1",
+    "temporal-polyfill": "^1.0.9",
     "zod": "^4.4.3"
   },
   "devDependencies": {
@@ -30,7 +42,9 @@
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.1.1",
-    "prisma": "^7.8.0",
-    "ts-node": "^10.9.2"
+    "@types/pg": "^8.23.1",
+    "prisma": "8.0.0-rc.45",
+    "tsx": "^4.23.16",
+    "typescript": "~7.0.2"
   }
 }

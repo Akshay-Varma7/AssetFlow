@@ -1,19 +1,15 @@
-import express from "express";
-import { getPersonC , updatePersonC , signup , signin } from "../controllers/index.js";
-import { authMW , accessMW } from "../middlewares/index.js";
+import express from 'express';
+import { getPersons, updatePersonRole } from '../controllers/person.js';
+import { accessMW, authMW } from '../middlewares/authMW.js';
 
 const router = express.Router();
-//if /signup dne then til before it hit 
-router.post("/signup",signup);
-
-router.get("/signin",signin);
 
 router.use(authMW);
 
-router.get("/",accessMW('Admin','Asset_Manager'),getPersonC);//for ASSET_MANAGER to allocate or transfer
+router.get('/', accessMW('Admin', 'Asset_Manager'), getPersons);
 
 router.use(accessMW('Admin'));
 
-router.put("/",updatePersonC);
+router.put('/:id', updatePersonRole);
 
 export default router;

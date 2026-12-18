@@ -1,3 +1,4 @@
-export declare const getAssetC: (req: import("../types/expressTypes.js").AuthRequest, res: import("express").Response, next: import("express").NextFunction) => unknown | Promise<unknown>;
-export declare const createAssetC: (req: import("../types/expressTypes.js").AuthRequest, res: import("express").Response, next: import("express").NextFunction) => unknown | Promise<unknown>;
+import type { Request, Response } from 'express';
+export declare const getAssets: (_req: Request, res: Response) => Promise<void>;
+export declare const createAsset: (req: Request, res: Response) => Promise<void>;
 //# sourceMappingURL=asset.d.ts.map
