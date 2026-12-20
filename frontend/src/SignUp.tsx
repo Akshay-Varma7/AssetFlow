@@ -1,8 +1,7 @@
-import { useState, type ChangeEvent, type SubmitEvent } from 'react';
+import { useEffect, useState, type ChangeEvent, type SubmitEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useMainContext } from './context';
 import type { ApiMessageResponse, AuthFormData } from './types/auth';
-
-const BACKEND_URL: string = import.meta.env.VITE_BACKEND_URL;
 
 const INITIAL_FORM_DATA: AuthFormData = {
   username: '',
@@ -12,9 +11,20 @@ const INITIAL_FORM_DATA: AuthFormData = {
 
 export function SignUp() {
   const [formData, setFormData] = useState<AuthFormData>(INITIAL_FORM_DATA);
-  const [error, setError] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const {
+    backendURL,
+    error,
+    setError,
+    isSubmitting,
+    setIsSubmitting,
+    checkUser,
+  } = useMainContext();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    setError(null);
+    checkUser({ redirectOnSuccess: true });
+  }, [checkUser, setError]);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>): void => {
     const { name, value } = e.currentTarget;
@@ -27,7 +37,7 @@ export function SignUp() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch(`${BACKEND_URL}/signup`, {
+      const response = await fetch(`${backendURL}/signup`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
@@ -41,7 +51,7 @@ export function SignUp() {
         return;
       }
 
-      navigate('/login');
+      navigate('/signin');
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Network error. Please try again.');
     } finally {
@@ -105,7 +115,7 @@ export function SignUp() {
 
       <hr />
       <p>Already have an account?</p>
-      <button type="button" onClick={() => navigate('/login')}>
+      <button type="button" onClick={() => navigate('/signin')}>
         Sign In
       </button>
     </form>

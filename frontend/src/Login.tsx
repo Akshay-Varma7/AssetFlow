@@ -1,8 +1,7 @@
-import { useState, type ChangeEvent, type SubmitEvent } from 'react';
+import { useEffect, useState, type ChangeEvent, type SubmitEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useMainContext } from './context';
 import type { ApiMessageResponse, LoginFormData } from './types/auth';
-
-const BACKEND_URL: string = import.meta.env.VITE_BACKEND_URL;
 
 const INITIAL_FORM_DATA: LoginFormData = {
   username: '',
@@ -11,9 +10,20 @@ const INITIAL_FORM_DATA: LoginFormData = {
 
 export function Login() {
   const [formData, setFormData] = useState<LoginFormData>(INITIAL_FORM_DATA);
-  const [error, setError] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const {
+    backendURL,
+    error,
+    setError,
+    isSubmitting,
+    setIsSubmitting,
+    checkUser,
+  } = useMainContext();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    setError(null);
+    checkUser({ redirectOnSuccess: true });
+  }, [checkUser, setError]);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>): void => {
     const { name, value } = e.currentTarget;
@@ -26,7 +36,7 @@ export function Login() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch(`${BACKEND_URL}/signin`, {
+      const response = await fetch(`${backendURL}/signin`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
@@ -37,6 +47,12 @@ export function Login() {
 
       if (!response.ok) {
         setError(data.message);
+        return;
+      }
+
+      const userData = await checkUser();
+      if (!userData) {
+        setError('Login succeeded, but session could not be verified.');
         return;
       }
 

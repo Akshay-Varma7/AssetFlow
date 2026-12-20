@@ -28,8 +28,8 @@
       "model": "Department",
       "namespace": "public"
     },
-    "Maintanance": {
-      "model": "Maintanance",
+    "Maintenance": {
+      "model": "Maintenance",
       "namespace": "public"
     },
     "Resource": {
@@ -96,7 +96,7 @@
               }
             ]
           },
-          "Maintanance_Status": {
+          "Maintenance_Status": {
             "codecId": "pg/text@1",
             "members": [
               {
@@ -358,7 +358,7 @@
                   "namespace": "public"
                 }
               },
-              "maintainances": {
+              "maintenances": {
                 "cardinality": "1:N",
                 "on": {
                   "localFields": [
@@ -369,7 +369,7 @@
                   ]
                 },
                 "to": {
-                  "model": "Maintanance",
+                  "model": "Maintenance",
                   "namespace": "public"
                 }
               }
@@ -718,7 +718,7 @@
               "table": "Department"
             }
           },
-          "Maintanance": {
+          "Maintenance": {
             "fields": {
               "assetId": {
                 "nullable": false,
@@ -742,7 +742,7 @@
                 },
                 "valueSet": {
                   "entityKind": "enum",
-                  "entityName": "Maintanance_Status",
+                  "entityName": "Maintenance_Status",
                   "namespaceId": "public",
                   "plane": "domain"
                 }
@@ -789,7 +789,7 @@
                 }
               },
               "namespaceId": "public",
-              "table": "Maintanance"
+              "table": "Maintenance"
             }
           },
           "Resource": {
@@ -1480,12 +1480,12 @@
                 }
               ]
             },
-            "Maintanance": {
+            "Maintenance": {
               "checks": [
                 {
                   "expression": "\"status\" IN ('pending', 'approved', 'rejected', 'in_progress', 'resolved')",
-                  "name": "Maintanance_status_check_2c1fd141",
-                  "prefix": "Maintanance_status_check"
+                  "name": "Maintenance_status_check_2c1fd141",
+                  "prefix": "Maintenance_status_check"
                 }
               ],
               "columns": {
@@ -1509,7 +1509,7 @@
                   "nullable": false,
                   "valueSet": {
                     "entityKind": "valueSet",
-                    "entityName": "Maintanance_Status",
+                    "entityName": "Maintenance_Status",
                     "namespaceId": "public",
                     "plane": "storage"
                   }
@@ -1523,14 +1523,14 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "Maintanance_assetId_idx_4ebe630a"
+                    "name": "Maintenance_assetId_idx_4ebe630a"
                   },
                   "source": {
                     "columns": [
                       "assetId"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Maintanance"
+                    "tableName": "Maintenance"
                   },
                   "target": {
                     "columns": [
@@ -1546,8 +1546,8 @@
                   "columns": [
                     "assetId"
                   ],
-                  "name": "Maintanance_assetId_idx_4ebe630a",
-                  "prefix": "Maintanance_assetId_idx",
+                  "name": "Maintenance_assetId_idx_4ebe630a",
+                  "prefix": "Maintenance_assetId_idx",
                   "unique": false
                 }
               ],
@@ -1729,7 +1729,7 @@
                 "Inactive"
               ]
             },
-            "Maintanance_Status": {
+            "Maintenance_Status": {
               "kind": "valueSet",
               "values": [
                 "pending",
@@ -1754,7 +1754,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "61402919a212ddada092d89b2bf663607a564a6c6fec4ec38106193ca950171b"
+    "storageHash": "927a89cb88636615d8dd9f2c885006a0a9f4e68f1764c92e3d797b3eb9f91739"
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",

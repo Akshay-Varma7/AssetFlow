@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'61402919a212ddada092d89b2bf663607a564a6c6fec4ec38106193ca950171b'>;
+  StorageHashBase<'927a89cb88636615d8dd9f2c885006a0a9f4e68f1764c92e3d797b3eb9f91739'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310'>;
@@ -310,7 +310,7 @@ type FieldTypeOverrides = {
           readonly input: 'Active' | 'Inactive';
         };
       };
-      readonly Maintanance: {
+      readonly Maintenance: {
         readonly status: {
           readonly output: 'pending' | 'approved' | 'rejected' | 'in_progress' | 'resolved';
           readonly input: 'pending' | 'approved' | 'rejected' | 'in_progress' | 'resolved';
@@ -361,7 +361,7 @@ type ColumnTypeOverrides = {
         readonly input: 'Active' | 'Inactive';
       };
     };
-    readonly Maintanance: {
+    readonly Maintenance: {
       readonly status: {
         readonly output: 'pending' | 'approved' | 'rejected' | 'in_progress' | 'resolved';
         readonly input: 'pending' | 'approved' | 'rejected' | 'in_progress' | 'resolved';
@@ -412,8 +412,8 @@ export namespace Models {
     allocations: public_Allocation[];
     audits: public_Audit[];
     category: public_Category;
-    maintainances: public_Maintanance[];
-    readonly [RelationKeys]?: 'allocations' | 'audits' | 'category' | 'maintainances';
+    maintenances: public_Maintenance[];
+    readonly [RelationKeys]?: 'allocations' | 'audits' | 'category' | 'maintenances';
   };
   export type public_Audit = {
     assetId: FieldOutputTypes['public']['Audit']['assetId'];
@@ -449,11 +449,11 @@ export namespace Models {
     parent_department: public_Department | null;
     readonly [RelationKeys]?: 'child_departments' | 'head' | 'members' | 'parent_department';
   };
-  export type public_Maintanance = {
-    assetId: FieldOutputTypes['public']['Maintanance']['assetId'];
-    id: FieldOutputTypes['public']['Maintanance']['id'];
-    status: FieldOutputTypes['public']['Maintanance']['status'];
-    technician_name: FieldOutputTypes['public']['Maintanance']['technician_name'];
+  export type public_Maintenance = {
+    assetId: FieldOutputTypes['public']['Maintenance']['assetId'];
+    id: FieldOutputTypes['public']['Maintenance']['id'];
+    status: FieldOutputTypes['public']['Maintenance']['status'];
+    technician_name: FieldOutputTypes['public']['Maintenance']['technician_name'];
     asset: public_Asset;
     readonly [RelationKeys]?: 'asset';
   };
@@ -485,7 +485,7 @@ export declare const models: {
     Booking: Models.public_Booking;
     Category: Models.public_Category;
     Department: Models.public_Department;
-    Maintanance: Models.public_Maintanance;
+    Maintenance: Models.public_Maintenance;
     Resource: Models.public_Resource;
     User: Models.public_User;
   };
@@ -889,7 +889,7 @@ type ContractBase = Omit<
                 },
               ];
             };
-            readonly Maintanance: {
+            readonly Maintenance: {
               columns: {
                 readonly assetId: {
                   readonly dataType: 'pg/int4';
@@ -924,8 +924,8 @@ type ContractBase = Omit<
               uniques: readonly [];
               indexes: readonly [
                 {
-                  readonly name: 'Maintanance_assetId_idx_4ebe630a';
-                  readonly prefix: 'Maintanance_assetId_idx';
+                  readonly name: 'Maintenance_assetId_idx_4ebe630a';
+                  readonly prefix: 'Maintenance_assetId_idx';
                   readonly columns: readonly ['assetId'];
                   readonly unique: false;
                 },
@@ -934,7 +934,7 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Maintanance';
+                    readonly tableName: 'Maintenance';
                     readonly columns: readonly ['assetId'];
                   };
                   readonly target: {
@@ -1058,7 +1058,7 @@ type ContractBase = Omit<
               readonly kind: 'valueSet';
               readonly values: readonly ['Active', 'Inactive'];
             };
-            readonly Maintanance_Status: {
+            readonly Maintenance_Status: {
               readonly kind: 'valueSet';
               readonly values: readonly [
                 'pending',
@@ -1095,9 +1095,9 @@ type ContractBase = Omit<
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'Department';
     };
-    readonly Maintanance: {
+    readonly Maintenance: {
       readonly namespace: 'public' & NamespaceId;
-      readonly model: 'Maintanance';
+      readonly model: 'Maintenance';
     };
     readonly Resource: { readonly namespace: 'public' & NamespaceId; readonly model: 'Resource' };
     readonly User: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
@@ -1241,10 +1241,10 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['id'];
                 };
               };
-              readonly maintainances: {
+              readonly maintenances: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'Maintanance';
+                  readonly model: 'Maintenance';
                 };
                 readonly cardinality: '1:N';
                 readonly on: {
@@ -1470,7 +1470,7 @@ type ContractBase = Omit<
               };
             };
           };
-          readonly Maintanance: {
+          readonly Maintenance: {
             readonly fields: {
               readonly assetId: {
                 readonly nullable: false;
@@ -1504,7 +1504,7 @@ type ContractBase = Omit<
               };
             };
             readonly storage: {
-              readonly table: 'Maintanance';
+              readonly table: 'Maintenance';
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly assetId: { readonly column: 'assetId' };
@@ -1651,7 +1651,7 @@ type ContractBase = Omit<
               { readonly name: 'Inactive'; readonly value: 'Inactive' },
             ];
           };
-          readonly Maintanance_Status: {
+          readonly Maintenance_Status: {
             readonly codecId: 'pg/text@1';
             readonly members: readonly [
               { readonly name: 'pending'; readonly value: 'pending' },
@@ -1687,7 +1687,7 @@ type ContractBase = Omit<
             { readonly name: 'Active'; readonly value: 'Active' },
             { readonly name: 'Inactive'; readonly value: 'Inactive' },
           ];
-          readonly Maintanance_Status: readonly [
+          readonly Maintenance_Status: readonly [
             { readonly name: 'pending'; readonly value: 'pending' },
             { readonly name: 'approved'; readonly value: 'approved' },
             { readonly name: 'rejected'; readonly value: 'rejected' },
