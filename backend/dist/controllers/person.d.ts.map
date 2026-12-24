@@ -1,1 +1,0 @@
-{"version":3,"file":"person.d.ts","sourceRoot":"","sources":["../../src/controllers/person.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,OAAO,EAAE,QAAQ,EAAE,MAAM,SAAS,CAAC;AAKjD,eAAO,MAAM,UAAU,SAAgB,OAAO,OAAO,QAAQ,kBAI5D,CAAC;AAEF,eAAO,MAAM,gBAAgB,QAAe,OAAO,OAAO,QAAQ,kBA8BjE,CAAC"}

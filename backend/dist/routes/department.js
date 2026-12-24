@@ -1,6 +1,39 @@
+import { ApiError } from '../middlewares/errorMW.js';
+import { db } from '../prisma/db.js';
 import express from 'express';
-import { createDepartment, deleteDepartment, getDepartments, renameDepartment, } from '../controllers/department.js';
 import { accessMW, authMW } from '../middlewares/authMW.js';
+const getDepartments = async (_req, res) => {
+    const departments = await db.orm.public.Department.include('head').all();
+    res.status(200).json(departments);
+};
+const createDepartment = async (req, res) => {
+    const { department_name, headId, parent_deptId } = req.body;
+    const department = await db.orm.public.Department.create({
+        department_name,
+        headId,
+        parent_deptId: parent_deptId ?? null,
+    });
+    res.status(200).json({ message: 'successfully added department', department });
+};
+const renameDepartment = async (req, res) => {
+    const deptId = Number(req.params.id);
+    if (Number.isNaN(deptId)) {
+        throw new ApiError(400, 'Invalid department ID');
+    }
+    const { newDeptName } = req.body;
+    const result = await db.orm.public.Department.where({ id: deptId }).updateFirst({
+        department_name: newDeptName,
+    });
+    res.status(200).json({ message: 'successfully renamed department', result });
+};
+const deleteDepartment = async (req, res) => {
+    const deptId = Number(req.params.id);
+    if (Number.isNaN(deptId)) {
+        throw new ApiError(400, 'Invalid department ID');
+    }
+    const result = await db.orm.public.Department.where({ id: deptId }).deleteFirst();
+    res.status(200).json({ message: 'successfully deleted department', result });
+};
 const router = express.Router();
 router.use(authMW);
 router.use(accessMW('Admin'));

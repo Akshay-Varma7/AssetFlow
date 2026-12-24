@@ -52,6 +52,8 @@ model User {
   department   Department?  @relation(name: "DepartmentMembers", fields: [deptId], references: [id])
   headOf       Department?  @relation(name: "DepartmentHead")
   allocated_to Allocation[]
+  bookings Booking[]//no need ? as [] 
+  //for one to one need ?
 }
 
 model Department {
@@ -78,7 +80,7 @@ model Asset {
   categoryId    Int
   category      Category      @relation(fields: [categoryId], references: [id])
   missing       Boolean       @default(false)
-  allocations   Allocation[]  @relation(name: "AllocatedAsset")
+  allocations   Allocation[]  @relation(name: "AllocatedAsset")//should force one assignee and cascade delete
   maintenances Maintenance[]  @relation(name: "MaintenanceAsset")
   audits        Audit[]       @relation(name: "AuditAsset")
 }
@@ -91,7 +93,7 @@ model Allocation {
   allocated_to   User                       @relation(fields: [userId], references: [id])
   reason         String?
   allocated_date DateTime                   @default(now())
-  return_date    DateTime?
+  return_date    DateTime?                  @default(null) //if null, asset is allocated->imp
   status         Allocation_Approval_Status
   location       String
 }
@@ -106,6 +108,8 @@ model Booking {
   id         Int      @id @default(autoincrement())
   resourceId Int
   resource   Resource @relation(fields: [resourceId], references: [id])
+  userId Int
+  user User @relation(fields: [userId], references: [id])
   start_time DateTime
   end_time   DateTime
 }

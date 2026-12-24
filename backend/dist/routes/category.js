@@ -1,6 +1,24 @@
+import { ApiError } from '../middlewares/errorMW.js';
+import { db } from '../prisma/db.js';
 import express from 'express';
-import { createCategory, deleteCategory, getCategories, } from '../controllers/category.js';
 import { accessMW, authMW } from '../middlewares/authMW.js';
+const getCategories = async (_req, res) => {
+    const categories = await db.orm.public.Category.all();
+    res.status(200).json(categories);
+};
+const createCategory = async (req, res) => {
+    const { name } = req.body;
+    const category = await db.orm.public.Category.create({ name });
+    res.status(200).json({ message: 'successfully added category', category });
+};
+const deleteCategory = async (req, res) => {
+    const categoryId = Number(req.params.id);
+    if (Number.isNaN(categoryId)) {
+        throw new ApiError(400, 'Invalid category ID');
+    }
+    const result = await db.orm.public.Category.where({ id: categoryId }).deleteFirst();
+    res.status(200).json({ message: 'successfully deleted category', result });
+};
 const router = express.Router();
 router.use(authMW);
 router.use(accessMW('Admin'));

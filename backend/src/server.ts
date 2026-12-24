@@ -7,6 +7,7 @@ import authRouter from './routes/auth.js';
 import categoryRouter from './routes/category.js';
 import deptRouter from './routes/department.js';
 import personRouter from './routes/person.js';
+import dashboardRouter from './routes/dashboard.js';
 
 const app = express();
 const port = Number(process.env['PORT']) || 3000;
@@ -37,6 +38,7 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.use('/', authRouter);
+app.use("/dashboard", dashboardRouter);
 app.use('/department', deptRouter);
 app.use('/category', categoryRouter);
 app.use('/person', personRouter);

@@ -1,4 +1,4 @@
-import { Link, Outlet } from 'react-router-dom';
+import { NavLink, Outlet } from 'react-router-dom';
 import { useMainContext } from './context';
 
 export default function Home() {
@@ -10,15 +10,15 @@ export default function Home() {
         <h1>AssetFlow</h1>
         {user && <p>Signed in as: {user.username}</p>}
         <nav>
-          <Link to="/dashboard">Dashboard</Link> |{' '}
-          <Link to="/organization-setup">OrganizationSetup</Link> |{' '}
-          <Link to="/assets">Assets</Link> |{' '}
-          <Link to="/allocation-transfer">Allocation&amp;Transfer</Link> |{' '}
-          <Link to="/resource-booking">ResourceBooking</Link> |{' '}
-          <Link to="/maintenance">Maintenance</Link> |{' '}
-          <Link to="/audit">Audit</Link> |{' '}
-          <Link to="/reports">Reports</Link> |{' '}
-          <Link to="/notifications">Notifications</Link>
+          <NavLink to="/dashboard">Dashboard</NavLink> |{' '}
+          <NavLink to="/organization-setup">OrganizationSetup</NavLink> |{' '}
+          <NavLink to="/assets">Assets</NavLink> |{' '}
+          <NavLink to="/allocation-transfer">Allocation&amp;Transfer</NavLink> |{' '}
+          <NavLink to="/resource-booking">ResourceBooking</NavLink> |{' '}
+          <NavLink to="/maintenance">Maintenance</NavLink> |{' '}
+          <NavLink to="/audit">Audit</NavLink> |{' '}
+          <NavLink to="/reports">Reports</NavLink> |{' '}
+          <NavLink to="/notifications">Notifications</NavLink>
         </nav>
       </header>
       <hr />

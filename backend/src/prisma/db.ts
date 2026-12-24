@@ -12,6 +12,6 @@ if (!databaseUrl) {
 }
 
 export const db = postgres({
-  contract,
+  contract,//imp
   url: databaseUrl,
 });

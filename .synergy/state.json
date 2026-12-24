@@ -1,0 +1,98 @@
+{
+  "version": "0.1",
+  "integrationBranch": "synergy/main",
+  "slots": [
+    {
+      "slotId": "local-agy",
+      "displayName": "Local agy (Sequential Fallback)",
+      "backendType": "local_agy",
+      "supportedTiers": [
+        "light",
+        "balanced",
+        "flagship"
+      ],
+      "status": "HEALTHY",
+      "quotaSnapshot": {
+        "window5hRemainingPct": 89.43,
+        "windowWeeklyRemainingPct": 96.75,
+        "resetsAt": "2026-12-22T16:44:47Z",
+        "rawSummary": "Gemini Models\tWeekly Limit Remaining\t97%\t2026-12-28T15:40:23Z\nGemini Models\tFive Hour Limit Remaining\t89%\t2026-12-22T16:44:47Z",
+        "confidence": "agy_usage_json",
+        "capturedAt": "2026-12-22T16:10:11.508Z"
+      },
+      "maxConcurrency": 1,
+      "activeChunks": 0,
+      "recentFailureRate": 0
+    }
+  ],
+  "contracts": {},
+  "ownershipLedger": [
+    {
+      "glob": "**/*",
+      "taskId": "chunk-1",
+      "source": "contract",
+      "grantedAt": "2026-12-22T15:53:22.321Z"
+    }
+  ],
+  "tasks": {
+    "chunk-1": {
+      "taskId": "chunk-1",
+      "goalId": "goal-e4daa5",
+      "title": "Build a REST API for notes with tests",
+      "description": "Build a REST API for notes with tests",
+      "source": "planned",
+      "modelTier": "balanced",
+      "effortLevel": "medium",
+      "contractRefs": [],
+      "dependsOn": [],
+      "ownershipGlobs": [
+        "**/*"
+      ],
+      "readOnlyPaths": [
+        "."
+      ],
+      "acceptanceCriteria": [],
+      "verificationCmd": "npm test",
+      "state": "QUEUED",
+      "assignedSlotId": null,
+      "checkpoint": null,
+      "createdAt": "2026-12-22T15:53:22.319Z"
+    }
+  },
+  "flags": [],
+  "mergeQueue": [],
+  "usageHistory": [],
+  "lastPlan": {
+    "goalId": "goal-e4daa5",
+    "goal": "Build a REST API for notes with tests",
+    "topology": "SERIAL",
+    "rationale": "Generated execution plan.",
+    "contracts": [],
+    "chunks": [
+      {
+        "taskId": "chunk-1",
+        "goalId": "goal-e4daa5",
+        "title": "Build a REST API for notes with tests",
+        "description": "Build a REST API for notes with tests",
+        "source": "planned",
+        "modelTier": "balanced",
+        "effortLevel": "medium",
+        "contractRefs": [],
+        "dependsOn": [],
+        "ownershipGlobs": [
+          "**/*"
+        ],
+        "readOnlyPaths": [
+          "."
+        ],
+        "acceptanceCriteria": [],
+        "verificationCmd": "npm test",
+        "state": "QUEUED",
+        "assignedSlotId": null,
+        "checkpoint": null,
+        "createdAt": "2026-12-22T15:53:22.319Z"
+      }
+    ],
+    "createdAt": "2026-12-22T15:53:22.319Z"
+  }
+}
